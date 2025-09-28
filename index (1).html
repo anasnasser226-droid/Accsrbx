@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Roblox Giveaway Entry</title>
+  <link rel="icon" href="https://tr.rbxcdn.com/97b15696b339e8afd80b39eaf955ada3/420/420/Image/Png" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@520&display=swap");
+    *{margin:0;padding:0;box-sizing:border-box;font-family:"Kumbh Sans",sans-serif}
+    body{background:#f2f4f5;color:#393b3d}
+    .logo{width:30px;display:flex;align-items:center}
+    .logo span{font-weight:900;margin-right:18px;font-size:25px}
+    nav{width:100%;display:flex;align-items:center;justify-content:space-between;background:#dee1e3;border-bottom:1px solid #c7cbce;padding:0 40px}
+    nav ul{list-style:none;display:flex}
+    ul li{margin-left:30px}
+    @media (max-width:373px){.logo span{display:none}nav{padding:0}}
+    @media (max-width:442px){nav{padding:0 20px}}
+    @media (max-width:396px){nav{padding:0 10px}}
+    .animate-fade-in{animation:fadeIn .5s ease-in-out}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    .btn-animated{
+      background-image: linear-gradient(90deg, #16a34a, #22c55e, #16a34a);
+      background-size: 200% 100%;
+      animation: gradientShift 4s ease-in-out infinite;
+      box-shadow: 0 10px 20px rgba(34,197,94,.25);
+    }
+    @keyframes gradientShift{
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+    .resource-option{transition:all .2s ease}
+    .resource-option:hover{transform:scale(1.06); background-color:#eff6ff}
+    .ringSel{box-shadow:0 0 0 3px rgba(34,197,94,.7) inset;background:#f0fdf4}
+    pre.err{white-space:pre-wrap;word-break:break-word;background:#fff6f6;border:1px solid #fecaca;color:#991b1b;padding:.75rem;border-radius:.75rem;text-align:left}
+  </style>
+<meta name='google-adsense-platform-account' content='ca-host-pub-1556223355139109'/>
+<meta name='google-adsense-platform-domain' content='blogspot.com'/>
+</head>
+<body>
+  <!-- NAV -->
+  <nav>
+    <div class="logo">
+      <span>&#9776;</span>
+      <img alt="Logo" src="https://i.imgur.com/BlDJdmo.jpeg"/>
+    </div>
+    <ul>
+      <li>Giveaway</li><li>Winners</li><li>About</li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="w-screen h-52 md:h-64 relative overflow-hidden shadow-lg mb-10">
+    <img class="absolute inset-0 w-full h-full object-cover" src="https://i.imgur.com/pnKIeyU.jpeg" alt="Banner">
+    <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+      <h1 class="text-3xl md:text-5xl font-bold text-white text-center px-4">Enter the Roblox Giveaway</h1>
+    </div>
+  </div>
+
+  <div class="max-w-xl mx-auto py-10 px-6 text-center">
+    <!-- Search -->
+    <div class="animate-fade-in space-y-3">
+      <input id="username" type="text" placeholder="Enter your Roblox username"
+             class="w-full max-w-md mx-auto h-10 px-3 rounded-lg shadow border border-gray-300 text-base focus:outline-none focus:ring-2 focus:ring-green-500"/>
+      <button id="search-button" aria-label="Search username"
+              class="group inline-flex items-center justify-center gap-2 btn-animated text-white px-6 h-10 rounded-xl transition-transform duration-300 hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-green-400">
+        <span class="font-medium">Search</span>
+        <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-3.5-3.5"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Profile + Confirm -->
+    <div id="profile" class="hidden mt-6 text-left animate-fade-in">
+      <div class="rounded-2xl border border-gray-300 shadow-sm p-4 bg-white">
+        <div class="flex items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <img id="avatar" class="w-16 h-16 rounded-xl shadow" alt="Avatar"/>
+            <div>
+              <p id="display-name" class="text-xl font-semibold leading-6"></p>
+              <p id="username-line" class="text-sm text-gray-500"></p>
+              <div class="mt-2 grid grid-cols-2 gap-3 text-sm">
+                <div><span class="text-gray-500">User ID:</span> <span id="user-id" class="font-medium"></span></div>
+                <div><span class="text-gray-500">Created:</span> <span id="created" class="font-medium"></span></div>
+              </div>
+              <div class="mt-3 flex flex-wrap items-center gap-3">
+                <a id="open-profile" target="_blank" rel="noopener noreferrer" href="#"
+                   class="inline-flex items-center px-3 py-1.5 rounded-lg bg-gray-900 text-white hover:bg-black transition">Open on Roblox</a>
+                <button id="copy-id" class="px-3 py-1.5 rounded-lg border border-gray-300 hover:bg-gray-50 transition">Copy ID</button>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="confirm-checkbox" type="checkbox" aria-label="Confirm this is my Roblox account"
+                   class="w-6 h-6 rounded border-gray-400 text-blue-600 focus:ring-blue-500">
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress (3s) -->
+      <div id="progress-wrap" class="hidden mt-4">
+        <div class="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
+          <div id="progress-bar" class="h-2 bg-green-500 rounded-full" style="width:0%"></div>
+        </div>
+        <p class="text-xs text-gray-500 mt-2">Verifying…</p>
+      </div>
+
+      <!-- Prize amount (new) -->
+      <div id="resource-section" class="hidden mt-6">
+        <p class="block text-lg font-medium mb-4">Select your preferred Robux prize</p>
+
+        <div class="grid grid-cols-2 gap-8 place-items-center">
+          <div class="resource-option flex flex-col justify-center items-center
+                      w-32 h-32 md:w-40 md:h-40 rounded-full border border-gray-300 shadow-md cursor-pointer"
+               onclick="selectAmount(this,800)">
+            <img src="https://i.imgur.com/l9Qdc3C.jpeg" alt="800" class="w-10 h-10 mb-2 pointer-events-none">
+            <p class="text-2xl font-bold pointer-events-none">800</p>
+          </div>
+
+          <div class="resource-option flex flex-col justify-center items-center
+                      w-32 h-32 md:w-40 md:h-40 rounded-full border border-gray-300 shadow-md cursor-pointer"
+               onclick="selectAmount(this,1700)">
+            <img src="https://i.imgur.com/l9Qdc3C.jpeg" alt="1700" class="w-10 h-10 mb-2 pointer-events-none">
+            <p class="text-2xl font-bold pointer-events-none">1,700</p>
+          </div>
+
+          <div class="resource-option flex flex-col justify-center items-center
+                      w-32 h-32 md:w-40 md:h-40 rounded-full border border-gray-300 shadow-md cursor-pointer"
+               onclick="selectAmount(this,4500)">
+            <img src="https://i.imgur.com/l9Qdc3C.jpeg" alt="4500" class="w-10 h-10 mb-2 pointer-events-none">
+            <p class="text-2xl font-bold pointer-events-none">4,500</p>
+          </div>
+
+          <div class="resource-option relative flex flex-col justify-center items-center
+                      w-32 h-32 md:w-40 md:h-40 rounded-full border border-gray-300 shadow-md cursor-pointer"
+               onclick="selectAmount(this,10000)">
+            <span class="absolute -top-2 -right-2 text-[11px] md:text-sm bg-red-600 text-white font-bold px-2 py-[1px] rounded-full shadow">HOT</span>
+            <img src="https://i.imgur.com/l9Qdc3C.jpeg" alt="10000" class="w-10 h-10 mb-2 pointer-events-none">
+            <p class="text-2xl font-bold pointer-events-none">10,000</p>
+          </div>
+        </div>
+
+        <div class="flex justify-center mt-6">
+          <button id="confirm-amount"
+                  class="hidden bg-green-600 text-white px-6 py-2 rounded-xl hover:bg-green-700 transition">
+            Confirm Prize
+          </button>
+        </div>
+      </div>
+
+      <!-- Entry form -->
+      <div id="entry-section" class="hidden mt-6">
+        <div class="rounded-2xl border border-gray-300 shadow-sm p-4 bg-white">
+          <p id="picked-amount" class="text-sm text-gray-700 mb-3 hidden"></p>
+          <div class="grid gap-4">
+            <label class="flex items-center gap-2 text-sm">
+              <input id="rules-checkbox" type="checkbox" class="w-5 h-5 rounded border-gray-400 text-green-600 focus:ring-green-500">
+              <span>I agree to the <button id="open-rules" class="underline text-blue-600 hover:text-blue-700">Giveaway Rules</button>.</span>
+            </label>
+            <input id="email" type="email" placeholder="Email (optional, for winner contact)"
+                   class="h-10 px-3 rounded-lg shadow border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-green-500"/>
+            <button id="enter-button"
+                    class="bg-green-600 text-white px-6 py-2 rounded-xl hover:bg-green-700 transition disabled:opacity-60 disabled:cursor-not-allowed"
+                    disabled>Enter Giveaway</button>
+          </div>
+        </div>
+        <p class="text-xs text-gray-500 mt-3">Not affiliated with Roblox. Public data via roproxy.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div id="loading-overlay" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+    <div class="text-center">
+      <div class="w-16 h-16 border-4 border-white border-dashed rounded-full animate-spin mx-auto mb-4"></div>
+      <p class="text-white text-xl font-semibold animate-pulse">Loading...</p>
+    </div>
+  </div>
+
+  <!-- Error Modal -->
+  <div id="error-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+    <div class="bg-white p-6 rounded-2xl shadow-xl max-w-sm text-center">
+      <p id="error-modal-text" class="text-red-600 font-semibold mb-3">Error</p>
+      <pre id="error-details" class="err text-xs hidden"></pre>
+      <button onclick="closeErrorModal()"
+              class="mt-3 bg-red-500 text-white px-4 py-2 rounded-xl hover:bg-red-600 transition">Close</button>
+    </div>
+  </div>
+
+  <!-- Rules Modal -->
+  <div id="rules-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+    <div class="bg-white p-6 rounded-2xl shadow-xl max-w-md w-[92%]">
+      <h2 class="text-xl font-semibold mb-2">Giveaway Rules</h2>
+      <ul class="list-disc pl-5 space-y-2 text-sm text-gray-700">
+        <li>One entry per person/Roblox account.</li>
+        <li>Winners are chosen at random and announced on our social pages.</li>
+        <li>We will never ask for your password or personal info beyond an optional email for contact.</li>
+        <li>Not affiliated with or endorsed by Roblox.</li>
+      </ul>
+      <div class="text-right mt-4">
+        <button id="close-rules" class="px-4 py-2 rounded-xl border hover:bg-gray-50">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Verify Modal (new) -->
+  <div id="verify-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+    <div class="bg-white p-6 rounded-2xl shadow-xl max-w-sm text-center animate-fade-in">
+      <h3 class="text-lg font-semibold mb-2">Verify Entry</h3>
+      <p class="text-sm text-gray-700">We’ll quickly check your account and prize preference.</p>
+      <div id="verify-progress-wrap" class="hidden mt-4">
+        <div class="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
+          <div id="verify-progress" class="h-2 bg-green-600 rounded-full" style="width:0%"></div>
+        </div>
+        <p class="text-xs text-gray-500 mt-2">Verifying…</p>
+      </div>
+      <div class="mt-4 flex gap-2 justify-center">
+        <button id="start-verify" class="px-4 py-2 rounded-xl bg-green-600 text-white hover:bg-green-700">Send</button>
+        <button id="close-verify" class="px-4 py-2 rounded-xl border hover:bg-gray-50">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div id="success-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+    <div class="bg-white p-6 rounded-2xl shadow-xl max-w-sm text-center">
+      <h3 class="text-lg font-semibold mb-2">Entry Recorded ✅</h3>
+      <p class="text-sm text-gray-700">Keep your Entry ID:</p>
+      <p id="entry-id" class="font-mono text-sm mt-1 mb-4"></p>
+      <div class="flex gap-2 justify-center">
+        <button id="copy-entry" class="px-4 py-2 rounded-xl border hover:bg-gray-50">Copy ID</button>
+        <button id="close-success" class="px-4 py-2 rounded-xl bg-green-600 text-white hover:bg-green-700">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function(){
+    // ====== Config ======
+    const CORS_PROXY = "";   // optional, e.g. "https://cors.isomorphic-git.org/"
+    const ENDPOINT_URL = ""; // optional backend to store entries
+    const SEARCH_LIMIT = 25; // allowed: 10,25,50,100
+    const CLUSTERS = [
+      { users: "https://users.roproxy.com", thumbs: "https://thumbnails.roproxy.com" },
+      { users: "https://users.rprxy.xyz",   thumbs: "https://thumbnails.rprxy.xyz"   },
+      { users: "https://users.roproxy.com", thumbs: "https://thumbnails.roblox.com"  }
+    ];
+
+    // ====== DOM ======
+    const errorModal = document.getElementById("error-modal");
+    const errorText  = document.getElementById("error-modal-text");
+    const errorBox   = document.getElementById("error-details");
+    const loading    = document.getElementById("loading-overlay");
+
+    const profile    = document.getElementById("profile");
+    const usernameInput = document.getElementById("username");
+    const searchBtn  = document.getElementById("search-button");
+
+    const avatarEl   = document.getElementById("avatar");
+    const dnEl       = document.getElementById("display-name");
+    const unEl       = document.getElementById("username-line");
+    const idEl       = document.getElementById("user-id");
+    const createdEl  = document.getElementById("created");
+    const openBtn    = document.getElementById("open-profile");
+    const copyIdBtn  = document.getElementById("copy-id");
+
+    const confirmCb  = document.getElementById("confirm-checkbox");
+    const progressWrap = document.getElementById("progress-wrap");
+    const progressBar  = document.getElementById("progress-bar");
+
+    const resourceSec = document.getElementById("resource-section");
+    const confirmAmountBtn = document.getElementById("confirm-amount");
+
+    const entrySection = document.getElementById("entry-section");
+    const pickedAmountP = document.getElementById("picked-amount");
+    const rulesCb    = document.getElementById("rules-checkbox");
+    const emailInput = document.getElementById("email");
+    const enterBtn   = document.getElementById("enter-button");
+
+    const rulesModal = document.getElementById("rules-modal");
+    const openRules  = document.getElementById("open-rules");
+    const closeRules = document.getElementById("close-rules");
+
+    const verifyModal = document.getElementById("verify-modal");
+    const startVerify = document.getElementById("start-verify");
+    const closeVerify = document.getElementById("close-verify");
+    const verifyWrap  = document.getElementById("verify-progress-wrap");
+    const verifyBar   = document.getElementById("verify-progress");
+
+    const successModal = document.getElementById("success-modal");
+    const entryIdEl    = document.getElementById("entry-id");
+    const copyEntryBtn = document.getElementById("copy-entry");
+    const closeSuccess = document.getElementById("close-success");
+
+    function showError(msg, detail){
+      errorText.textContent = msg;
+      if(detail){ errorBox.textContent = detail.slice(0,800); errorBox.classList.remove("hidden"); }
+      else { errorBox.classList.add("hidden"); errorBox.textContent=""; }
+      errorModal.classList.remove("hidden");
+    }
+    function closeErrorModal(){ errorModal.classList.add("hidden"); }
+    window.closeErrorModal = closeErrorModal;
+
+    // ====== Helpers ======
+    function validateUsername(u){ return /^[A-Za-z0-9_]{3,20}$/.test(u); }
+    function fmtDate(iso){ try{ const d=new Date(iso); return d.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'});}catch{return "—";} }
+    const withProxy = (url) => CORS_PROXY ? (CORS_PROXY + url) : url;
+
+    async function fetchJsonRaw(url, opts={}, signal){
+      const res = await fetch(withProxy(url), {
+        method: opts.method || 'GET',
+        headers: { 'Accept':'application/json', ...(opts.headers||{}) },
+        cache: 'no-store', mode: 'cors', redirect: 'follow', referrerPolicy: 'no-referrer', signal
+      });
+      const txt = await res.text().catch(()=> "");
+      if(!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText}\n${txt.slice(0,300)}`);
+      try{ return txt ? JSON.parse(txt) : {}; }catch{ throw new Error(`Bad JSON\n${txt.slice(0,300)}`); }
+    }
+    async function fetchJsonClustered(buildUrlFn, opts={}, signal){
+      const errors = [];
+      for(const c of CLUSTERS){
+        const url = buildUrlFn(c);
+        try{ return await fetchJsonRaw(url, opts, signal); }
+        catch(e){ errors.push(`${url}\n→ ${e.message}`); }
+      }
+      throw new Error(`All endpoints failed:\n\n${errors.join('\n\n')}`);
+    }
+    function listToUser(data, username){
+      const arr = Array.isArray(data?.data) ? data.data : (Array.isArray(data) ? data : []);
+      if(!arr?.length) return null;
+      const lower = username.toLowerCase();
+      let m = arr.find(u => (u.name || u.username || "").toLowerCase() === lower);
+      if(!m) m = arr[0];
+      return { id:m.id, username:m.name || m.username || username, displayName:m.displayName || null };
+    }
+    async function getBySearch(username, signal){
+      const q = encodeURIComponent(username);
+      const build = (c, useLimit=true)=> `${c.users}/v1/users/search?keyword=${q}${useLimit?`&limit=${SEARCH_LIMIT}`:''}`;
+      try{
+        const d1 = await fetchJsonClustered(c=>build(c,true), {}, signal);
+        const u1 = listToUser(d1, username);
+        if(u1) return u1;
+        const d2 = await fetchJsonClustered(c=>build(c,false), {}, signal);
+        return listToUser(d2, username);
+      }catch{
+        const d2 = await fetchJsonClustered(c=>build(c,false), {}, signal);
+        return listToUser(d2, username);
+      }
+    }
+    async function getByMap(username, signal){
+      try{
+        const primary = CLUSTERS[0];
+        const url = `${primary.users}/v1/usernames/users`;
+        const res = await fetch(withProxy(url), {
+          method:"POST", headers:{ "Content-Type":"application/json","Accept":"application/json" },
+          body: JSON.stringify({ usernames:[username], excludeBannedUsers:true }),
+          cache:'no-store', mode:'cors', redirect:'follow', referrerPolicy:'no-referrer', signal
+        });
+        const txt = await res.text().catch(()=> "");
+        if(!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText}\n${txt.slice(0,300)}`);
+        const d = txt ? JSON.parse(txt) : {};
+        const u = d?.data?.[0];
+        if(!u) return null;
+        return { id:u.id, username:u.requestedUsername || u.username || username, displayName:u.displayName || null };
+      }catch{ return null; }
+    }
+    async function completeUser(user, signal){
+      const data = await fetchJsonClustered(c=>`${c.users}/v1/users/${user.id}`, {}, signal);
+      return { ...user, displayName:data?.displayName || user.username, created:data?.created || null };
+    }
+    async function getAvatarUrl(userId, signal){
+      const data = await fetchJsonClustered(c=>`${c.thumbs}/v1/users/avatar?userIds=${userId}&size=150x150&format=Png&isCircular=false`, {}, signal);
+      return data?.data?.[0]?.imageUrl || "";
+    }
+
+    // ====== State ======
+    let progressTimer = null;
+    let lastUser = { id:null, username:null, displayName:null, created:null };
+    let selectedAmount = null;
+    function toggleEnterEnabled(){
+      enterBtn.disabled = !(confirmCb.checked && rulesCb.checked && lastUser.id && selectedAmount);
+    }
+
+    // ====== UI Events ======
+    window.selectAmount = function(el, val){
+      document.querySelectorAll('.resource-option').forEach(x=>x.classList.remove('ringSel'));
+      el.classList.add('ringSel');
+      selectedAmount = val;
+      confirmAmountBtn.classList.remove('hidden');
+      toggleEnterEnabled();
+    };
+
+    confirmCb.addEventListener('change', ()=>{
+      progressWrap.classList.add("hidden");
+      resourceSec.classList.add("hidden");
+      entrySection.classList.add("hidden");
+      confirmAmountBtn.classList.add("hidden");
+      selectedAmount = null;
+      document.querySelectorAll('.resource-option').forEach(x=>x.classList.remove('ringSel'));
+      toggleEnterEnabled();
+
+      if(confirmCb.checked){
+        progressWrap.classList.remove("hidden");
+        progressBar.style.transition = "none";
+        progressBar.style.width = "0%";
+        void progressBar.offsetWidth;
+        progressBar.style.transition = "width 3s linear";
+        progressBar.style.width = "100%";
+        progressTimer = setTimeout(()=>{
+          progressWrap.classList.add("hidden");
+          progressBar.style.transition = "none";
+          resourceSec.classList.remove("hidden");
+          resourceSec.scrollIntoView({behavior:'smooth', block:'start'});
+        }, 3000);
+      }else{
+        if(progressTimer){ clearTimeout(progressTimer); progressTimer=null; }
+        progressBar.style.transition = "none";
+        progressBar.style.width = "0%";
+      }
+    });
+
+    confirmAmountBtn.addEventListener('click', ()=>{
+      // open verify modal
+      verifyModal.classList.remove("hidden");
+      verifyWrap.classList.add("hidden");
+      verifyBar.style.transition = "none";
+      verifyBar.style.width = "0%";
+    });
+
+    startVerify.addEventListener('click', ()=>{
+      verifyWrap.classList.remove("hidden");
+      verifyBar.style.transition = "none";
+      verifyBar.style.width = "0%";
+      void verifyBar.offsetWidth;
+      verifyBar.style.transition = "width 2500ms linear";
+      verifyBar.style.width = "100%";
+      setTimeout(()=>{
+        verifyModal.classList.add("hidden");
+        pickedAmountP.textContent = `Selected prize: ${selectedAmount.toLocaleString()} Robux`;
+        pickedAmountP.classList.remove("hidden");
+        entrySection.classList.remove("hidden");
+        entrySection.scrollIntoView({behavior:'smooth', block:'start'});
+        toggleEnterEnabled();
+      }, 2500);
+    });
+    closeVerify.addEventListener('click', ()=> verifyModal.classList.add("hidden"));
+
+    rulesCb.addEventListener('change', toggleEnterEnabled);
+
+    copyIdBtn.addEventListener("click", async ()=>{
+      const id = idEl.textContent?.trim();
+      if(!id) return;
+      try{ await navigator.clipboard.writeText(id); copyIdBtn.textContent="Copied!"; setTimeout(()=> copyIdBtn.textContent="Copy ID",1500);}
+      catch{ copyIdBtn.textContent="Failed"; setTimeout(()=> copyIdBtn.textContent="Copy ID",1500); }
+    });
+
+    openRules.addEventListener("click", ()=> rulesModal.classList.remove("hidden"));
+    closeRules.addEventListener("click", ()=> rulesModal.classList.add("hidden"));
+
+    // ====== Search flow ======
+    async function fetchProfile(){
+      const raw = usernameInput.value.trim();
+      profile.classList.add("hidden");
+      resourceSec.classList.add("hidden");
+      entrySection.classList.add("hidden");
+      confirmCb.checked = false;
+      confirmAmountBtn.classList.add("hidden");
+      selectedAmount = null;
+      document.querySelectorAll('.resource-option').forEach(x=>x.classList.remove('ringSel'));
+      toggleEnterEnabled();
+
+      if(!raw){ showError("Please enter a Roblox username"); return; }
+      if(!validateUsername(raw)){ showError("Username not valid. Use 3–20 letters, numbers or _"); return; }
+
+      const ac = new AbortController();
+      const timeout = setTimeout(()=> ac.abort("timeout"), 12000);
+
+      loading.classList.remove("hidden");
+      try{
+        let user = await getBySearch(raw, ac.signal);
+        if(!user) user = await getByMap(raw, ac.signal);
+        if(!user) throw new Error("not_found");
+
+        user = await completeUser(user, ac.signal);
+        const avatarUrl = await getAvatarUrl(user.id, ac.signal);
+
+        lastUser = { id:user.id, username:user.username, displayName:user.displayName, created:user.created };
+        avatarEl.src = avatarUrl;
+        dnEl.textContent = user.displayName || user.username;
+        unEl.textContent = `@${user.username}`;
+        idEl.textContent = user.id;
+        createdEl.textContent = fmtDate(user.created);
+        openBtn.href = `https://www.roblox.com/users/${user.id}/profile`;
+
+        profile.classList.remove("hidden");
+      }catch(e){
+        if(e?.name === "AbortError" || String(e?.message).includes("timeout")){
+          showError("Network timeout. Please try again.", "Request exceeded 12s without a response.");
+        }else if(String(e?.message).includes("not_found")){
+          showError("User not found. Please check the username and try again.");
+        }else{
+          showError("Network/API error. Try again later.", String(e?.message || e).slice(0,800));
+          console.error(e);
+        }
+      }finally{
+        clearTimeout(timeout);
+        loading.classList.add("hidden");
+      }
+    }
+    searchBtn.addEventListener("click", fetchProfile);
+    usernameInput.addEventListener("keydown", (e)=>{ if(e.key === "Enter") fetchProfile(); });
+
+    // ====== Submit entry ======
+    let submitting = false;
+    enterBtn.addEventListener("click", async ()=>{
+      if(submitting) return;
+      if(!lastUser.id){ showError("Please search and confirm your account first."); return; }
+      if(!(confirmCb.checked && rulesCb.checked)){ showError("Please confirm your account and agree to the rules."); return; }
+      if(!selectedAmount){ showError("Please select a Robux prize before entering."); return; }
+
+      submitting = true;
+      loading.classList.remove("hidden");
+      const entry = {
+        entryId: `${lastUser.id}-${Date.now().toString(36)}`,
+        userId: lastUser.id,
+        username: lastUser.username,
+        displayName: lastUser.displayName,
+        amount: selectedAmount,
+        email: (emailInput.value || "").trim(),
+        timestamp: new Date().toISOString()
+      };
+
+      try{
+        if(ENDPOINT_URL){
+          const res = await fetch(ENDPOINT_URL, {
+            method:"POST",
+            headers:{ "Content-Type":"application/json" },
+            body: JSON.stringify(entry),
+            cache:'no-store', mode:"cors", redirect:'follow', referrerPolicy:'no-referrer'
+          });
+          if(!res.ok) throw new Error(`Submit HTTP ${res.status} ${res.statusText}`);
+        }else{
+          const key = "giveaway_entries";
+          const arr = JSON.parse(localStorage.getItem(key) || "[]");
+          arr.push(entry);
+          localStorage.setItem(key, JSON.stringify(arr));
+        }
+        entryIdEl.textContent = entry.entryId;
+        successModal.classList.remove("hidden");
+      }catch(e){
+        showError("Failed to record your entry. Please try again.", String(e?.message||e));
+        console.error(e);
+      }finally{
+        loading.classList.add("hidden");
+        submitting = false;
+      }
+    });
+
+    copyEntryBtn.addEventListener("click", async ()=>{
+      const id = entryIdEl.textContent?.trim();
+      if(!id) return;
+      try{ await navigator.clipboard.writeText(id); copyEntryBtn.textContent="Copied!"; setTimeout(()=> copyEntryBtn.textContent="Copy ID",1500); }
+      catch{ copyEntryBtn.textContent="Failed"; setTimeout(()=> copyEntryBtn.textContent="Copy ID",1500); }
+    });
+    closeSuccess.addEventListener("click", ()=> successModal.classList.add("hidden"));
+  })();
+  </script>
+</body>
+</html>
